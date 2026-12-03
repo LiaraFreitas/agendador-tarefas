@@ -6,10 +6,10 @@ import org.springframework.cloud.openfeign.EnableFeignClients;
 
 @SpringBootApplication
 @EnableFeignClients
-public class AgendadorTarefasApplication {
+public class TaskSchedulerApplication {
 
 	public static void main(String[] args) {
-		SpringApplication.run(AgendadorTarefasApplication.class, args);
+		SpringApplication.run(TaskSchedulerApplication.class, args);
 	}
 
 }

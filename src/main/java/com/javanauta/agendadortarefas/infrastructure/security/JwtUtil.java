@@ -17,10 +17,10 @@ public class JwtUtil {
     // Chave secreta usada para assinar e verificar tokens JWT
 
     // Chave secreta usada para assinar e verificar tokens JWT
-    private static final String secretKey = "c3VhLWNoYXZlLXNlY3JldGEtc3VwZXItc2VndXJhLXF1ZS1kZXZlLXNlci1iZW0tbG9uZ2E=";
+    private static final String SECRET_KEY = "c3VhLWNoYXZlLXNlY3JldGEtc3VwZXItc2VndXJhLXF1ZS1kZXZlLXNlci1iZW0tbG9uZ2E=";
 
     private SecretKey getSecretKey() {
-        byte[] key = Base64.getDecoder().decode(secretKey);
+        byte[] key = Base64.getDecoder().decode(SECRET_KEY);
         return Keys.hmacShaKeyFor(key);
     }
 
@@ -34,7 +34,7 @@ public class JwtUtil {
     }
 
     // Extrai o nome de usuário do token JWT
-    public String extrairEmailToken(String token) {
+    public String extractEmailFromToken(String token) {
         // Obtém o assunto (nome de usuário) das claims do token
         return extractClaims(token).getSubject();
     }
@@ -48,7 +48,7 @@ public class JwtUtil {
     // Valida o token JWT verificando o nome de usuário e se o token não está expirado
     public boolean validateToken(String token, String username) {
         // Extrai o nome de usuário do token
-        final String extractedUsername = extrairEmailToken(token);
+        final String extractedUsername = extractEmailFromToken(token);
         // Verifica se o nome de usuário do token corresponde ao fornecido e se o token não está expirado
         return (extractedUsername.equals(username) && !isTokenExpired(token));
     }
