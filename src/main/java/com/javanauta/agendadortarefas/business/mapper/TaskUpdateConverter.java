@@ -1,14 +1,14 @@
 package com.javanauta.agendadortarefas.business.mapper;
 
 
-import com.javanauta.agendadortarefas.business.dto.TarefasDTORecord;
-import com.javanauta.agendadortarefas.infrastructure.entity.TarefasEntity;
+import com.javanauta.agendadortarefas.business.dto.TaskDTORecord;
+import com.javanauta.agendadortarefas.infrastructure.entity.TaskEntity;
 import org.mapstruct.Mapper;
 import org.mapstruct.MappingTarget;
 import org.mapstruct.NullValuePropertyMappingStrategy;
 
 @Mapper(componentModel = "spring", nullValuePropertyMappingStrategy = NullValuePropertyMappingStrategy.IGNORE)
-public interface TarefaUpdateConverter {
+public interface TaskUpdateConverter {
 
-    void updateTarefas (TarefasDTORecord dto, @MappingTarget TarefasEntity entity);
+    void updateTask (TaskDTORecord dto, @MappingTarget TaskEntity entity);
 }
