@@ -50,7 +50,7 @@ class TaskControllerTest {
         TaskDTORecord result = dto("task-1", "Description", "Name", "user@example.com");
         when(taskService.createTask(eq("Bearer token"), any(TaskDTORecord.class))).thenReturn(result);
 
-        mockMvc.perform(post("/tarefas")
+        mockMvc.perform(post("/tasks")
                         .header("Authorization", "Bearer token")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"nomeTarefa\":\"Name\",\"descricao\":\"Description\",\"dataEvento\":\"10-12-2026 15:30:00\"}"))
@@ -67,7 +67,7 @@ class TaskControllerTest {
         when(taskService.findScheduledTasksByPeriod(any(LocalDateTime.class), any(LocalDateTime.class)))
                 .thenReturn(List.of(result));
 
-        mockMvc.perform(get("/tarefas/eventos")
+        mockMvc.perform(get("/tasks/events")
                         .param("startDate", "2026-12-01T00:00:00")
                         .param("endDate", "2026-12-31T23:59:59"))
                 .andExpect(status().isOk())
@@ -76,7 +76,7 @@ class TaskControllerTest {
 
     @Test
     void findTasksByPeriodShouldRejectInvalidDateFormat() throws Exception {
-        mockMvc.perform(get("/tarefas/eventos")
+        mockMvc.perform(get("/tasks/events")
                         .param("startDate", "invalid")
                         .param("endDate", "2026-12-31T23:59:59"))
                 .andExpect(status().isBadRequest());
@@ -87,14 +87,14 @@ class TaskControllerTest {
         TaskDTORecord result = dto("task-1", "Description", "Name", "user@example.com");
         when(taskService.findTasksByEmail("Bearer token")).thenReturn(List.of(result));
 
-        mockMvc.perform(get("/tarefas").header("Authorization", "Bearer token"))
+        mockMvc.perform(get("/tasks").header("Authorization", "Bearer token"))
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$[0].emailUsuario").value("user@example.com"));
     }
 
     @Test
     void deleteTaskByIdShouldReturnOk() throws Exception {
-        mockMvc.perform(delete("/tarefas").param("id", "task-1"))
+        mockMvc.perform(delete("/tasks").param("id", "task-1"))
                 .andExpect(status().isOk());
 
         verify(taskService).deleteTaskById("task-1");
@@ -105,7 +105,7 @@ class TaskControllerTest {
         TaskDTORecord result = dto("task-1", "Description", "Name", "user@example.com");
         when(taskService.changeStatus(StatusNotificacaoEnum.NOTIFICADO, "task-1")).thenReturn(result);
 
-        mockMvc.perform(patch("/tarefas")
+        mockMvc.perform(patch("/tasks")
                         .param("status", "NOTIFICADO")
                         .param("id", "task-1"))
                 .andExpect(status().isOk())
@@ -119,7 +119,7 @@ class TaskControllerTest {
         TaskDTORecord result = dto("task-1", "Updated description", "Updated name", "user@example.com");
         when(taskService.updateTask(any(TaskDTORecord.class), eq("task-1"))).thenReturn(result);
 
-        mockMvc.perform(put("/tarefas")
+        mockMvc.perform(put("/tasks")
                         .param("id", "task-1")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content("{\"nomeTarefa\":\"Updated name\",\"descricao\":\"Updated description\"}"))
