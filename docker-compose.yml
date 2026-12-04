@@ -1,0 +1,22 @@
+services:
+  agendador-tarefas:
+    build:
+      context: .
+      dockerfile: Dockerfile
+
+    container_name: agendador-tarefas
+    restart: unless-stopped
+
+    ports:
+      - "8081:8081"
+
+    environment:
+      MONGODB_URI: mongodb://mongodb:27017/db_agendador
+      USER_URL: http://usuario-app-1:8080
+
+    networks:
+      - dockerfiles_default
+
+networks:
+  dockerfiles_default:
+    external: true
